@@ -1,0 +1,33 @@
+{
+  "name": "kodnest-careers",
+  "version": "1.0.0",
+  "description": "KodNest Careers – Unified Placement Intelligence Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:gateway\" \"npm run dev:job-module\" \"npm run dev:readiness-module\" \"npm run dev:resume-module\"",
+    "dev:gateway": "cd apps/gateway && npm run dev",
+    "dev:job-module": "cd apps/job-module && npm run dev",
+    "dev:readiness-module": "cd apps/readiness-module && npm run dev",
+    "dev:resume-module": "cd apps/resume-module && npm run dev",
+    "install:all": "npm install && npm run install:gateway && npm run install:job-module && npm run install:readiness-module && npm run install:resume-module",
+    "install:gateway": "cd apps/gateway && npm install",
+    "install:job-module": "cd apps/job-module && npm install",
+    "install:readiness-module": "cd apps/readiness-module && npm install",
+    "install:resume-module": "cd apps/resume-module && npm install",
+    "build": "npm run build:gateway && npm run build:job-module && npm run build:readiness-module",
+    "build:gateway": "cd apps/gateway && npm run build",
+    "build:job-module": "cd apps/job-module && npm run build",
+    "build:readiness-module": "cd apps/readiness-module && npm run build",
+    "start": "npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  }
+}
